@@ -1,0 +1,115 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: 30px 16px;
+  font-family: system-ui, sans-serif;
+  background: #0f1522;
+  color: #eef1f6;
+}
+
+main {
+  max-width: 600px;
+  margin: 0 auto;
+}
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+input,
+select,
+button {
+  padding: 10px;
+  font: inherit;
+  border: 1px solid #3a4560;
+  border-radius: 8px;
+  background: #1a2235;
+  color: inherit;
+}
+
+input {
+  flex: 1;
+  min-width: 150px;
+}
+button {
+  cursor: pointer;
+}
+form button {
+  background: #1f8f4e;
+  border-color: #1f8f4e;
+}
+
+ul {
+  list-style: none;
+  margin: 20px 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #1a2235;
+  border-radius: 8px;
+}
+
+li button {
+  background: #a83232;
+  border: none;
+  padding: 6px 12px;
+}
+.total {
+  font-size: 1.3rem;
+  text-align: right;
+}
+
+/* textos longos não saem da caixa */
+li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+li button {
+  flex-shrink: 0;
+}
+
+/* telemóveis: ecrãs até 600px de largura */
+@media (max-width: 600px) {
+  body {
+    padding: 20px 12px;
+  }
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  form {
+    flex-direction: column;
+  } /* um campo por linha */
+  input,
+  select,
+  form button {
+    width: 100%;
+    flex: none;
+  }
+
+  li button {
+    padding: 10px 14px;
+  } /* mais fácil de tocar */
+  .total {
+    text-align: center;
+  }
+}

@@ -1,0 +1,86 @@
+import os
+from datetime import date
+from decimal import Decimal, InvalidOperation
+
+import psycopg
+from psycopg.rows import dict_row
+from flask import Flask, jsonify, render_template, request
+
+app = Flask(__name__)
+
+
+# Abre uma ligação ao PostgreSQL
+def ligar():
+    return psycopg.connect(
+        host="localhost",
+        dbname="despesas",
+        user="joel",
+        password=os.environ["DB_PASSWORD"],
+        row_factory=dict_row,   # cada linha vem como dicionário
+    )
+
+
+# Cria a tabela, se ainda não existir
+def criar_tabela():
+    with ligar() as bd:
+        bd.execute("""
+            CREATE TABLE IF NOT EXISTS despesas (
+                id        INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                descricao TEXT NOT NULL,
+                valor     NUMERIC(12,2) NOT NULL,
+                categoria TEXT NOT NULL,
+                data      DATE NOT NULL DEFAULT CURRENT_DATE
+            )
+        """)
+
+
+@app.route("/")
+def inicio():
+    return render_template("index.html")
+
+
+# Listar
+@app.get("/api/despesas")
+def listar():
+    with ligar() as bd:
+        linhas = bd.execute("SELECT * FROM despesas ORDER BY id DESC").fetchall()
+    for linha in linhas:
+        linha["valor"] = float(linha["valor"])
+        linha["data"] = linha["data"].strftime("%d/%m/%Y")
+    return jsonify(linhas)
+
+
+# Adicionar
+@app.post("/api/despesas")
+def adicionar():
+    dados = request.get_json(silent=True) or {}
+    descricao = str(dados.get("descricao", "")).strip()
+    categoria = str(dados.get("categoria", "")).strip()
+    try:
+        valor = Decimal(str(dados.get("valor", "")))
+    except InvalidOperation:
+        valor = Decimal(0)
+
+    # nunca confiar só na validação do navegador
+    if not descricao or not categoria or not valor.is_finite() or not 0 < valor < 10**9:
+        return jsonify(erro="Dados inválidos"), 400
+
+    with ligar() as bd:
+        bd.execute(
+            "INSERT INTO despesas (descricao, valor, categoria, data) VALUES (%s, %s, %s, %s)",
+            (descricao, valor, categoria, date.today()),
+        )
+    return jsonify(ok=True), 201
+
+
+# Apagar
+@app.delete("/api/despesas/<int:id>")
+def apagar(id):
+    with ligar() as bd:
+        bd.execute("DELETE FROM despesas WHERE id = %s", (id,))
+    return "", 204
+
+
+if __name__ == "__main__":
+    criar_tabela()
+    app.run(debug=True)
