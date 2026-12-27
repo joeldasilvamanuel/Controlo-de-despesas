@@ -17,9 +17,6 @@ main {
   margin: 0 auto;
 }
 h1 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin-bottom: 20px;
 }
 
@@ -112,4 +109,96 @@ li button {
   .total {
     text-align: center;
   }
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* barra de opções no topo */
+.barra {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.barra button.activo {
+  background: #2f5fd0;
+  border-color: #2f5fd0;
+}
+
+/* três pontos e menu */
+.opcoes {
+  position: relative;
+  flex-shrink: 0;
+}
+li .pontos {
+  background: transparent;
+  font-size: 1.3rem;
+  line-height: 1;
+  padding: 6px 14px;
+}
+li .pontos:hover {
+  background: #2b3550;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 10;
+  min-width: 160px;
+  padding: 6px;
+  background: #232d45;
+  border: 1px solid #3a4560;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+li .menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+}
+li .menu button:hover {
+  background: #2f5fd0;
+}
+
+form #cancelar {
+  background: #3a4560;
+  border-color: #3a4560;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* ícones */
+.icone {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.barra button,
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+li .menu button {
+  display: flex;
+}
+li .menu button.perigo {
+  color: #ff8080;
+}
+li .menu button.perigo:hover {
+  background: #a83232;
+  color: white;
 }

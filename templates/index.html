@@ -5,14 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Despesas</title>
-    <link rel="stylesheet" href="/static/style.css">
     <link rel="icon" type="image/svg+xml" href="/static/logo.svg?v=2">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
-
-<!-- cd ~/despesas
-source .venv/bin/activate
-export DB_PASSWORD='estagio'
-python app.py -->
 
 <body>
     <main>
@@ -21,15 +16,21 @@ python app.py -->
             Controlo de Despesas
         </h1>
 
+        <nav class="barra">
+            <button type="button" id="modo-editar" aria-pressed="false">Editar</button>
+        </nav>
+
         <form id="formulario">
             <input id="descricao" placeholder="Descrição" required>
             <input id="valor" type="number" min="0.01" step="0.01" placeholder="Valor (Kz)" required>
             <select id="categoria">
                 <option>Alimentação</option>
                 <option>Transporte</option>
+                <option>Saúde</option>
                 <option>Outros</option>
             </select>
-            <button type="submit">Adicionar</button>
+            <button type="submit" id="guardar">Adicionar</button>
+            <button type="button" id="cancelar" hidden>Cancelar</button>
         </form>
 
         <ul id="lista"></ul>

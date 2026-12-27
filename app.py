@@ -80,6 +80,19 @@ def apagar(id):
         bd.execute("DELETE FROM despesas WHERE id = %s", (id,))
     return "", 204
 
+# Editar
+@app.put("/api/despesas/<int:id>")
+def editar(id):
+    dados = request.get_json()
+
+    with ligar() as bd:
+        bd.execute(
+            "UPDATE despesas SET descricao = %s, valor = %s, categoria = %s WHERE id = %s",
+            (dados["descricao"], dados["valor"], dados["categoria"], id))
+
+        # bd.execute("UPDATE despesas SET descricao = %s, valor = %s WHERE id = %s", (dados["descricao"], dados["valor"], id))
+
+    return "", 204
 
 if __name__ == "__main__":
     criar_tabela()
