@@ -113,14 +113,26 @@ def apagar(id):
 # Editar
 @app.put("/api/despesas/<int:id>")
 def editar(id):
-    dados = request.get_json()
+    dados = request.get_json(silent=True) or {}
+
+    descricao = str(dados.get("descricao", "")).strip()
+    categoria = str(dados.get("categoria", "")).strip()
+    try:
+        valor = Decimal(str(dados.get("valor", "")))
+    except InvalidOperation:
+        valor = Decimal(0)
+
+    # nunca confiar só na validação do navegador
+    if not descricao or not categoria or not valor.is_finite() or not 0 < valor < 10**9:
+        return jsonify(erro="Dados inválidos"), 400
 
     with ligar() as bd:
-        bd.execute(
+        resultado = bd.execute(
             "UPDATE despesas SET descricao = %s, valor = %s, categoria = %s WHERE id = %s",
-            (dados["descricao"], dados["valor"], dados["categoria"], id))
+            (descricao, valor, categoria, id))
 
-        # bd.execute("UPDATE despesas SET descricao = %s, valor = %s WHERE id = %s", (dados["descricao"], dados["valor"], id))
+    if resultado.rowcount == 0:
+        return jsonify(erro="Despesa não encontrada"), 404
 
     return "", 204
 
