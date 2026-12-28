@@ -33,21 +33,47 @@ def criar_tabela():
             )
         """)
 
-
+# pagina inicial
 @app.route("/")
 def inicio():
     return render_template("index.html")
 
+# tela de login
 @app.route("/login")
 def login():
     return render_template("login.html")
+
+# tela de registo
+@app.route("/registo")
+def registo():
+    return render_template("registo.html")
 
 
 # Listar
 @app.get("/api/despesas")
 def listar():
+    mes = request.args.get("mes")
+    categoria = request.args.get("categoria")
+
+    condicoes = []
+    valores = []
+
+    if mes:
+        condicoes.append("to_char(data, 'YYYY-MM') = %s")
+        valores.append(mes)
+
+    if categoria:
+        condicoes.append("categoria = %s")
+        valores.append(categoria)
+
+    sql = "SELECT * FROM despesas"
+    if condicoes:
+        sql += " WHERE " + " AND ".join(condicoes)
+    sql += " ORDER BY id DESC"
+
     with ligar() as bd:
-        linhas = bd.execute("SELECT * FROM despesas ORDER BY id DESC").fetchall()
+        linhas = bd.execute(sql, valores).fetchall()
+
     for linha in linhas:
         linha["valor"] = float(linha["valor"])
         linha["data"] = linha["data"].strftime("%d/%m/%Y")

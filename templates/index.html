@@ -15,13 +15,33 @@
             <img src="/static/logo.svg" alt="" width="44" height="44">
             Controlo de Despesas
         </h1>
-        
+
 
         <nav class="barra">
             <button type="button" id="modo-editar" aria-pressed="false">Editar</button>
 
             <button><a href="{{ url_for('login') }}" style="text-decoration: none; color: white;">Login</a></button>
         </nav>
+
+        <!-- feito hoje -->
+        <div class="bar">
+            <div class="sel">
+                <label for="">Filtrar</label>
+                <input type="month" id="filtro-mes">
+            </div>
+
+            <div class="select">
+                <label for="">Categorias</label>
+
+                <select id="filtro-categoria">
+                    <option value="">Todas</option>
+                    <option>Alimentação</option>
+                    <option>Transporte</option>
+                    <option>Saúde</option>
+                    <option>Outros</option>
+                </select>
+            </div>
+        </div>
 
         <form id="formulario">
             <input id="descricao" placeholder="Descrição" required>

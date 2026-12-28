@@ -4,6 +4,8 @@ const total = document.getElementById("total");
 const botaoEditar = document.getElementById("modo-editar");
 const botaoGuardar = document.getElementById("guardar");
 const botaoCancelar = document.getElementById("cancelar");
+const filtroMes = document.getElementById("filtro-mes");
+const filtroCategoria = document.getElementById("filtro-categoria");
 
 // Ícones em SVG: traço fino, com a cor do texto
 function icone(desenho) {
@@ -124,7 +126,18 @@ function criarMenu(d) {
 
 // Vai buscar as despesas ao Python e desenha a lista
 async function carregar() {
-    const resposta = await fetch("/api/despesas");
+    // para os filtros
+    const params = new URLSearchParams();   // lista de filtros, começa vazia
+
+    if (filtroMes.value) {                  // se foi escolhido um mês...
+        params.set("mes", filtroMes.value); // ...junta-o
+    }
+
+    if (filtroCategoria.value) {
+        params.set("categoria", filtroCategoria.value);
+    }
+
+    const resposta = await fetch("/api/despesas?" + params);
     const despesas = await resposta.json();
 
     lista.innerHTML = "";
@@ -174,3 +187,9 @@ formulario.addEventListener("submit", async function (evento) {
 });
 
 carregar();
+
+// Filtros por mes
+filtroMes.addEventListener("change", carregar);
+
+// Filtros por categoria
+filtroCategoria.addEventListener("change", carregar);

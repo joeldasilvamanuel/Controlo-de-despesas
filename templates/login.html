@@ -12,15 +12,19 @@
 <body>
     <div class="container">
         <div class="login-box">
+
             <img src="/static/logo.svg" alt="" width="44" height="44">
+
             <br><br>
+            
             <form>
                 <input type="text" placeholder="Telefone, nome de usuário ou email" class="input-field">
                 <input type="password" placeholder="Senha" class="input-field">
                 <button type="submit" class="login-btn">Entrar</button>
             </form>
+            
             <p class="forgot-password">Esqueceu a senha?</p>
-            </form>
+            
             <p class="or">OU</p>
             <button class="facebook-btn">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff">
@@ -38,11 +42,11 @@
             </button>
         </div>
         <div class="signup-box">
-            <p class="signup-text">Não tem uma conta? <a href="#" class="signup-link">Cadastre-se</a></p>
+            <p class="signup-text">Não tem uma conta? <a href="{{ url_for('registo') }}" class="signup-link">Cadastre-se</a></p>
         </div>
 
         <br>
-        <a href="{{ url_for('inicio') }}">Voltar</a>
+        <a href="{{ url_for('inicio') }}" style="color: #fff; text-decoration: none; font-size: 1rem; font-weight: 700;">Voltar</a>
 
         <div class="footer">
             <p class="meta-verified">JAG Verified</p>

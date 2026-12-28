@@ -124,10 +124,45 @@ h1 {
   gap: 8px;
   margin-bottom: 12px;
 }
+
 .barra button.activo {
   background: #2f5fd0;
   border-color: #2f5fd0;
 }
+
+/* bar logo depois da nav de classe barra */
+.bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sel {
+  display: flex;
+  flex: 50%;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.select {
+  display: flex;
+  flex: 30%;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+label {
+  color: #fff;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* input[type="month"] {
+} */
 
 /* três pontos e menu */
 .opcoes {
