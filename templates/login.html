@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="icon" type="image/svg+xml" href="/static/logo.svg?v=2">
+    <link rel="stylesheet" href="/static/login.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="login-box">
+            <img src="/static/logo.svg" alt="" width="44" height="44">
+            <br><br>
+            <form>
+                <input type="text" placeholder="Telefone, nome de usuário ou email" class="input-field">
+                <input type="password" placeholder="Senha" class="input-field">
+                <button type="submit" class="login-btn">Entrar</button>
+            </form>
+            <p class="forgot-password">Esqueceu a senha?</p>
+            </form>
+            <p class="or">OU</p>
+            <button class="facebook-btn">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff">
+                    <path
+                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.668 4.533-4.668 1.324 0 2.696.234 2.696.234v2.98h-1.494c-1.498 0-1.956 1.137-1.956 1.914v2.25h3.32l-.517 3.47h-2.803v8.385C19.612 22.027 24 17.063 24 12.073z" />
+                </svg>
+                Entrar com o Facebook
+            </button>
+            <button class="google-btn">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff">
+                    <path
+                        d="M12.545 16.364h6.272c-.263 1.557-1.59 2.99-3.273 3.637-1.91.73-4.09.182-5.09-1.59-1-1.773-.182-3.818 1.727-4.546-1.636-.182-3.273.364-4.364 1.455-1.09 1.09-1.637 2.545-1.637 4.09s.546 3 1.637 4.09c1.09 1.09 2.545 1.637 4.09 1.637 1.455 0 2.727-.546 3.636-1.637 1-.909.909-2.182.909-3.455 0-.909-.182-1.818-.545-2.727h-6.272v-2.182h12.364c0 1.455-.182 2.909-.545 4.364z" />
+                </svg>
+                Entrar com o Google
+            </button>
+        </div>
+        <div class="signup-box">
+            <p class="signup-text">Não tem uma conta? <a href="#" class="signup-link">Cadastre-se</a></p>
+        </div>
+
+        <br>
+        <a href="{{ url_for('inicio') }}">Voltar</a>
+
+        <div class="footer">
+            <p class="meta-verified">JAG Verified</p>
+            <p class="get-verified">Obtenha o selo de verificação</p>
+        </div>
+    </div>
+
+    <script src="/static/login.js"></script>
+</body>
+
+</html>

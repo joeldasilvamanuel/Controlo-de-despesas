@@ -38,6 +38,10 @@ def criar_tabela():
 def inicio():
     return render_template("index.html")
 
+@app.route("/login")
+def login():
+    return render_template("login.html")
+
 
 # Listar
 @app.get("/api/despesas")
@@ -93,6 +97,28 @@ def editar(id):
         # bd.execute("UPDATE despesas SET descricao = %s, valor = %s WHERE id = %s", (dados["descricao"], dados["valor"], id))
 
     return "", 204
+
+# Duplicar
+@app.post("/api/despesas/<int:id>/duplicar")
+def duplicar(id):
+    with ligar() as bd:
+        nova = bd.execute(
+            """
+            INSERT INTO despesas (descricao, valor, categoria, data)
+            SELECT descricao, valor, categoria, %s
+            FROM despesas
+            WHERE id = %s
+            RETURNING id, descricao, valor, categoria, data
+            """,
+            (date.today(), id),
+        ).fetchone()
+
+    if not nova:
+        return jsonify(erro="Despesa não encontrada"), 404
+
+    nova["valor"] = float(nova["valor"])
+    nova["data"] = nova["data"].strftime("%d/%m/%Y")
+    return jsonify(nova), 201
 
 if __name__ == "__main__":
     criar_tabela()

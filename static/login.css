@@ -1,0 +1,135 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #0f1522;
+  color: white;
+}
+
+.container {
+  width: 350px;
+  margin: 50px auto;
+  text-align: center;
+}
+
+.login-box {
+  background-color: #1a2235;
+  padding: 20px;
+  border-radius: 1px;
+}
+
+.logo {
+  width: 150px;
+  margin-bottom: 20px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #0095f6;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.or {
+  margin: 20px 0;
+  color: #8e8e8e;
+}
+
+.facebook-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #1877f2;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.forgot-password {
+  margin-top: 20px;
+  color: #8e8e8e;
+}
+
+.signup {
+  margin-top: 20px;
+}
+
+.signup-link {
+  color: #0095f6;
+  text-decoration: none;
+}
+
+.signup-box {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #1a2235;
+}
+
+.signup-text {
+  font-size: 14px;
+}
+
+.meta-verified {
+  font-size: 14px;
+  color: #8e8e8e;
+}
+
+.get-verified {
+  font-size: 14px;
+  color: #8e8e8e;
+}
+
+.facebook-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #1877f2;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.facebook-btn svg {
+  margin-right: 10px;
+}
+
+.google-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #db4437;
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.google-btn svg {
+  margin-right: 10px;
+}
+
+.footer {
+  margin-top: 50px;
+}

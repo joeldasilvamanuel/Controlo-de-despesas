@@ -15,9 +15,12 @@
             <img src="/static/logo.svg" alt="" width="44" height="44">
             Controlo de Despesas
         </h1>
+        
 
         <nav class="barra">
             <button type="button" id="modo-editar" aria-pressed="false">Editar</button>
+
+            <button><a href="{{ url_for('login') }}" style="text-decoration: none; color: white;">Login</a></button>
         </nav>
 
         <form id="formulario">
